@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#133 Data Entry Bot Simulator — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg width="52" height="52" viewBox="0 0 52 52" aria-label="logo"><rect x="8" y="14" width="36" height="28" rx="6" fill="#e8a33d"/><circle cx="19" cy="27" r="4" fill="#14161a"/><circle cx="33" cy="27" r="4" fill="#14161a"/><rect x="19" y="35" width="14" height="3" fill="#14161a"/><line x1="26" y1="14" x2="26" y2="5" stroke="#e8a33d" stroke-width="3"/><circle cx="26" cy="4" r="3.5" fill="#e8e4d8"/></svg>
+<div><h1><span>#133</span> Data Entry Bot Simulator</h1><div class="sub">Intermediate &middot; TOUSI 152 Projects</div></div><span class="badge">SIMULATION</span></header>
+<div class="sim"><b>Simulation only:</b> this bot fills the mock form on this page from the dataset below. It does not control your computer, browser, or any real website, and nothing is sent anywhere.</div>
+<main>
+<section class="card"><h2>Dataset queue</h2><div id="tableWrap"></div>
+<h2 style="margin-top:18px">Add a row</h2>
+<div class="row"><div><label>Full name *</label><input id="inName" placeholder="e.g. Priya Sharma"></div><div><label>City *</label><input id="inCity" placeholder="e.g. Pune"></div></div>
+<div class="row"><div><label>Email *</label><input id="inEmail" placeholder="name@example.com"></div><div><label>Phone (10 digits) *</label><input id="inPhone" placeholder="9876543210"></div></div>
+<div class="msg" id="formMsg"></div>
+<button id="addBtn">Add row</button><button class="ghost" id="sampleBtn">Restore sample data</button><button class="ghost" id="clearBtn">Clear all</button>
+</section>
+<section class="card"><h2>Mock target form (bot fills this)</h2>
+<label>Full name</label><input id="fName" readonly><label>Email</label><input id="fEmail" readonly>
+<div class="row"><div><label>City</label><input id="fCity" readonly></div><div><label>Phone</label><input id="fPhone" readonly></div></div>
+<label>Status</label><input id="fStatus" readonly value="Idle">
+<h2 style="margin-top:18px">Bot controls</h2>
+<div class="row"><div><label>Typing speed</label><select id="speed"><option value="90">Slow</option><option value="40" selected>Normal</option><option value="12">Fast</option><option value="2">Turbo</option></select></div>
+<div><label>Error injection: <span id="errVal">20%</span></label><input type="range" id="errRate" min="0" max="80" value="20"></div>
+<div><label>Max retries</label><select id="retries"><option>0</option><option selected>2</option><option>4</option></select></div></div>
+<button id="runBtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px" ><path d="M6 4l14 8-14 8z"/></svg> Run bot</button><button class="ghost" id="pauseBtn" disabled>Pause</button><button class="ghost" id="stopBtn" disabled>Stop</button><button class="ghost" id="resetBtn">Reset statuses</button>
+<div class="bar"><i id="prog"></i></div><div class="sub" id="progTxt">0 / 0 rows processed</div>
+</section>
+<section class="card"><h2>Run statistics</h2><div class="stats">
+<div class="stat"><b id="stDone">0</b><span>submitted</span></div><div class="stat"><b id="stFail">0</b><span>failed</span></div>
+<div class="stat"><b id="stRetry">0</b><span>retries</span></div><div class="stat"><b id="stTime">0s</b><span>elapsed</span></div></div>
+<p class="sub">Dataset and lifetime totals are saved in this browser only (localStorage).</p>
+<button class="ghost" id="exportBtn">Download run log (.txt)</button></section>
+<section class="card"><h2>Bot log</h2><div id="log"></div></section>
+</main><footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
